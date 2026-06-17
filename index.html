@@ -66,8 +66,8 @@
             cursor: pointer;
             color: #1c1c1e;
             margin-right: 10px;
-            max-width: 120px;
-            font-size: 14px;
+            max-width: 125px;
+            font-size: 13px;
             font-weight: bold;
         }
         .btn-config:active {
@@ -136,6 +136,16 @@
             color: #007aff;
             font-size: 18px;
         }
+        .desglose-text {
+            font-size: 13px;
+            color: #555;
+            background: #f7f7f9;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 6px;
+            line-height: 1.4;
+            font-family: monospace;
+        }
         .btn-action {
             display: block;
             width: 100%;
@@ -155,7 +165,7 @@
         }
         textarea {
             width: 100%;
-            height: 140px;
+            height: 160px;
             padding: 10px;
             border: 1px solid #c7c7cc;
             border-radius: 8px;
@@ -164,7 +174,6 @@
             resize: none;
             background: #f9f9f9;
         }
-        /* Modal para configuraciones */
         .modal {
             display: none;
             position: fixed;
@@ -224,7 +233,6 @@
 <div class="container">
     <h1>Presupuestos</h1>
 
-    <!-- DIFICULTAD -->
     <div class="card" style="padding: 10px 16px;">
         <div class="row">
             <label style="font-weight: bold; color: #007aff;">Dificultad:</label>
@@ -237,7 +245,6 @@
         </div>
     </div>
 
-    <!-- DATOS GENERALES -->
     <div class="card">
         <div class="card-title">Datos Base</div>
         <div class="row">
@@ -250,17 +257,14 @@
         </div>
     </div>
 
-    <!-- ITEMS -->
     <div class="card">
         <div class="card-title">Materiales y MDO</div>
         
-        <!-- LED -->
         <div class="row">
             <button class="btn-config" id="lbl-led" onclick="abrirModalGenerico('led', 'Precio Metro LED (USD)', 'val-precio-led')">LED</button>
             <input type="number" id="inp-led-metros" placeholder="Metros de LED" oninput="calcular()">
         </div>
 
-        <!-- MDF -->
         <div class="row">
             <button class="btn-config" id="lbl-mdf" onclick="abrirModalGenerico('mdf', 'Precio m² MDF (USD)', 'val-precio-mdf')">MDF</button>
             <div class="input-inline">
@@ -269,7 +273,6 @@
             </div>
         </div>
 
-        <!-- POL -->
         <div class="row">
             <button class="btn-config" id="lbl-pol" onclick="abrirModalGenerico('pol', 'Precio m² POL (USD)', 'val-precio-pol')">POL</button>
             <div class="input-inline">
@@ -278,7 +281,6 @@
             </div>
         </div>
 
-        <!-- TRA / ES -->
         <div class="row">
             <button class="btn-config" onclick="abrirModalTrafo()">TRA/ES</button>
             <select id="sel-trafo" onchange="calcular()">
@@ -291,30 +293,30 @@
             </select>
         </div>
 
-        <!-- MDO -->
         <div class="row">
             <button class="btn-config" id="lbl-mdo" onclick="abrirModalGenerico('mdo', 'Precio Día MDO (USD)', 'val-precio-mdo')">MDO</button>
             <input type="number" id="inp-mdo-dias" step="0.1" placeholder="Cantidad de días" oninput="calcular()">
         </div>
     </div>
 
-    <!-- RESULTADOS -->
     <div class="card results">
-        <div class="card-title" style="color: #007aff;">Resultados Finales</div>
+        <div class="card-title" style="color: #007aff;">Resultados con Multiplicador</div>
+        
         <div style="margin-bottom: 12px; border-bottom: 1px dashed #c7c7cc; padding-bottom: 8px;">
-            <div class="result-line"><span>Costo MDF (USD):</span> <span id="res-mdf-usd">u$s 0.00</span></div>
-            <div class="result-line"><span><strong>COSTO MDF (ARS):</strong></span> <strong id="res-mdf-ars">$ 0.00</strong></div>
+            <div class="result-line"><span>Precio Final MDF (USD):</span> <span id="res-mdf-usd">u$s 0.00</span></div>
+            <div class="result-line"><span><strong>PRECIO FINAL MDF (ARS):</strong></span> <strong id="res-mdf-ars">$ 0.00</strong></div>
+            <div class="desglose-text" id="desglose-mdf">Cálculo: u$s 0.00 base * 2.0</div>
         </div>
+        
         <div>
-            <div class="result-line"><span>Costo POL (USD):</span> <span id="res-pol-usd">u$s 0.00</span></div>
-            <div class="result-line"><span><strong>COSTO POL (ARS):</strong></span> <strong id="res-pol-ars">$ 0.00</strong></div>
+            <div class="result-line"><span>Precio Final POL (USD):</span> <span id="res-pol-usd">u$s 0.00</span></div>
+            <div class="result-line"><span><strong>PRECIO FINAL POL (ARS):</strong></span> <strong id="res-pol-ars">$ 0.00</strong></div>
+            <div class="desglose-text" id="desglose-pol">Cálculo: u$s 0.00 base * 2.0</div>
         </div>
     </div>
 
-    <!-- BOTON GENERAR TEXTO -->
-    <button class="btn-action" onclick="generarTexto()">GENERAR TEXTO</button>
+    <button class="btn-action" onclick="generarTexto()">GENERAR TEXTO PARA CLIENTE</button>
 
-    <!-- AREA DE TEXTO -->
     <div class="card" style="margin-top:16px;">
         <div class="card-title">Texto para el Cliente</div>
         <textarea id="txt-cliente" readonly></textarea>
@@ -322,7 +324,6 @@
     </div>
 </div>
 
-<!-- MODAL DOLAR -->
 <div class="modal" id="modal-dolar">
     <div class="modal-content">
         <h3>Modificar Dólar</h3>
@@ -334,7 +335,6 @@
     </div>
 </div>
 
-<!-- MODAL GENERICO (LED, MDF, POL, MDO) -->
 <div class="modal" id="modal-generico">
     <div class="modal-content">
         <h3 id="modal-gen-titulo">Modificar Valor</h3>
@@ -346,7 +346,6 @@
     </div>
 </div>
 
-<!-- MODAL TRAFOS -->
 <div class="modal" id="modal-trafo">
     <div class="modal-content" style="max-width: 340px;">
         <h3>Precios Transformadores (USD)</h3>
@@ -363,7 +362,6 @@
 </div>
 
 <script>
-    // Valores por defecto iniciales
     let precios = {
         led: 2.5,
         mdf: 7,
@@ -372,10 +370,8 @@
         trafo: { '3A': 6, '5A': 7, '8A': 8, '12A': 10, '15A': 12 }
     };
 
-    let idGenericoActual = '';
     let claveGenericaActual = '';
 
-    // Al cargar la app, recuperar datos de localStorage
     window.onload = function() {
         if(localStorage.getItem('precios_presupuestos')) {
             precios = JSON.parse(localStorage.getItem('precios_presupuestos'));
@@ -394,7 +390,6 @@
         document.getElementById('lbl-mdo').innerText = `MDO (u$s${precios.mdo})`;
     }
 
-    // Funciones de Modales
     function abrirModalDolar() {
         document.getElementById('mod-val-dolar').value = document.getElementById('val-dolar').value;
         document.getElementById('modal-dolar').style.display = 'flex';
@@ -445,25 +440,20 @@
         document.getElementById(id).style.display = 'none';
     }
 
-    // Cálculos
     function calcular() {
         let dolar = parseFloat(document.getElementById('val-dolar').value) || 0;
         let dificultad = document.querySelector('input[name="dificultad"]:checked').value;
         let multiplicador = dificultad === 'alta' ? 2.5 : 2.0;
 
-        // LED
         let ledMetros = parseFloat(document.getElementById('inp-led-metros').value) || 0;
         let costLed = ledMetros * precios.led;
 
-        // Trafo
         let trafoSel = document.getElementById('sel-trafo').value;
         let costTrafo = (trafoSel !== 'ninguno') ? (precios.trafo[trafoSel] || 0) : 0;
 
-        // MDO
         let mdoDias = parseFloat(document.getElementById('inp-mdo-dias').value) || 0;
         let costMdo = mdoDias * precios.mdo;
 
-        // Base sin material específico
         let costoBaseUSD = costLed + costTrafo + costMdo;
 
         // MDF
@@ -471,29 +461,37 @@
         let mdfH = parseFloat(document.getElementById('inp-mdf-h').value) || 0;
         let mdfM2 = (mdfW * mdfH) / 10000;
         let costMdfMaterial = mdfM2 * precios.mdf;
-        let totalMdfUSD = (costoBaseUSD + costMdfMaterial) * multiplicador;
-        let totalMdfARS = totalMdfUSD * dolar;
+        let totalMdfUSDBase = costoBaseUSD + costMdfMaterial;
+        let totalMdfUSDFinal = totalMdfUSDBase * multiplicador;
+        let totalMdfARSFinal = totalMdfUSDFinal * dolar;
 
         // POL
         let polW = parseFloat(document.getElementById('inp-pol-w').value) || 0;
         let polH = parseFloat(document.getElementById('inp-pol-h').value) || 0;
         let polM2 = (polW * polH) / 10000;
         let costPolMaterial = polM2 * precios.pol;
-        let totalPolUSD = (costoBaseUSD + costPolMaterial) * multiplicador;
-        let totalPolARS = totalPolUSD * dolar;
+        let totalPolUSDBase = costoBaseUSD + costPolMaterial;
+        let totalPolUSDFinal = totalPolUSDBase * multiplicador;
+        let totalPolARSFinal = totalPolUSDFinal * dolar;
 
-        // Mostrar en pantalla
-        document.getElementById('res-mdf-usd').innerText = `u$s ${totalMdfUSD.toFixed(2)}`;
-        document.getElementById('res-mdf-ars').innerText = `$ ${totalMdfARS.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        // Renderizar totales
+        document.getElementById('res-mdf-usd').innerText = `u$s ${totalMdfUSDFinal.toFixed(2)}`;
+        document.getElementById('res-mdf-ars').innerText = `$ ${totalMdfARSFinal.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
         
-        document.getElementById('res-pol-usd').innerText = `u$s ${totalPolUSD.toFixed(2)}`;
-        document.getElementById('res-pol-ars').innerText = `$ ${totalPolARS.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        document.getElementById('res-pol-usd').innerText = `u$s ${totalPolUSDFinal.toFixed(2)}`;
+        document.getElementById('res-pol-ars').innerText = `$ ${totalPolARSFinal.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+        // Mostrar desgloses explicativos
+        document.getElementById('desglose-mdf').innerText = 
+            `Desglose: (LED: $${costLed.toFixed(1)} + Trafo: $${costTrafo} + MDO: $${costMdo} + MDF: $${costMdfMaterial.toFixed(1)}) = u$s ${totalMdfUSDBase.toFixed(2)} base × ${multiplicador}`;
+        
+        document.getElementById('desglose-pol').innerText = 
+            `Desglose: (LED: $${costLed.toFixed(1)} + Trafo: $${costTrafo} + MDO: $${costMdo} + POL: $${costPolMaterial.toFixed(1)}) = u$s ${totalPolUSDBase.toFixed(2)} base × ${multiplicador}`;
     }
 
     function generarTexto() {
         let nombre = document.getElementById('inp-nombre').value || "(nombre trabajo)";
         
-        // Medidas
         let mdfW = document.getElementById('inp-mdf-w').value;
         let mdfH = document.getElementById('inp-mdf-h').value;
         let polW = document.getElementById('inp-pol-w').value;
@@ -508,21 +506,14 @@
             medidaStr = "(medida mdf/pol)";
         }
 
+        // Tomar directamente el precio final (multiplicado) calculado arriba
         let precioMdfArs = document.getElementById('res-mdf-ars').innerText;
         let precioPolArs = document.getElementById('res-pol-ars').innerText;
 
-        let plantilla = `Te dejo el presupuesto solicitado para el ${nombre} ${medidaStr}, con la fuente incluida:
-
-` +
-                        `Fondo routeado en MDF de 9mm de espesor pintado y laqueado, color a elección:
-
-` +
-                        `Precio por Transferencia o efectivo: ${precioMdfArs}
-
-` +
-                        `Fondo routeado en policarbonato transparente de 5mm de espesor:
-
-` +
+        let plantilla = `Te dejo el presupuesto solicitado para el ${nombre} ${medidaStr}, con la fuente incluida:\n\n` +
+                        `Fondo routeado en MDF de 9mm de espesor pintado y laqueado, color a elección:\n\n` +
+                        `Precio por Transferencia o efectivo: ${precioMdfArs}\n\n` +
+                        `Fondo routeado en policarbonato transparente de 5mm de espesor:\n\n` +
                         `Precio por Transferencia o efectivo: ${precioPolArs}`;
 
         document.getElementById('txt-cliente').value = plantilla;
@@ -531,9 +522,9 @@
     function copiarTexto() {
         let txt = document.getElementById('txt-cliente');
         txt.select();
-        txt.setSelectionRange(0, 99999); // Para móviles
+        txt.setSelectionRange(0, 99999);
         navigator.clipboard.writeText(txt.value);
-        alert("¡Texto copiado al portapapeles!");
+        alert("¡Texto con precio final copiado!");
     }
 </script>
 
