@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora de Presupuestos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f2f2f7;
+            color: #1c1c1e;
+            padding: 16px;
+            padding-bottom: 40px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007aff;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #8e8e93;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .row:last-child {
+            margin-bottom: 0;
+        }
+        label, .btn-config {
+            flex: 1;
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .btn-config {
+            background: #e5e5ea;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            color: #1c1c1e;
+            margin-right: 10px;
+            max-width: 120px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-config:active {
+            background: #d1d1d6;
+        }
+        input, select {
+            flex: 2;
+            padding: 10px;
+            border: 1px solid #c7c7cc;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #fff;
+            color: #000;
+            -webkit-appearance: none;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #007aff;
+        }
+        .input-inline {
+            display: flex;
+            gap: 8px;
+            flex: 2;
+        }
+        .input-inline input {
+            width: 50%;
+        }
+        .radio-group {
+            display: flex;
+            background: #e5e5ea;
+            border-radius: 8px;
+            padding: 2px;
+            flex: 2;
+        }
+        .radio-group label {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .radio-group input {
+            display: none;
+        }
+        .radio-group input:checked + label {
+            background: #ffffff;
+            color: #007aff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .results {
+            background: #e9f5ff;
+            border-left: 5px solid #007aff;
+        }
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .result-line:last-child {
+            margin-bottom: 0;
+        }
+        .result-line strong {
+            color: #007aff;
+            font-size: 18px;
+        }
+        .btn-action {
+            display: block;
+            width: 100%;
+            background: #007aff;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            text-align: center;
+        }
+        .btn-action:active {
+            background: #0056b3;
+        }
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 10px;
+            border: 1px solid #c7c7cc;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 10px;
+            resize: none;
+            background: #f9f9f9;
+        }
+        /* Modal para configuraciones */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            width: 100%;
+            max-width: 320px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .modal-content h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #1c1c1e;
+        }
+        .modal-content .modal-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .modal-content .modal-row label {
+            font-size: 14px;
+        }
+        .modal-content .modal-row input {
+            max-width: 120px;
+            padding: 6px;
+            font-size: 14px;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .modal-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .modal-btn.save { background: #007aff; color: white; }
+        .modal-btn.cancel { background: #e5e5ea; color: #1c1c1e; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Presupuestos</h1>
+
+    <!-- DIFICULTAD -->
+    <div class="card" style="padding: 10px 16px;">
+        <div class="row">
+            <label style="font-weight: bold; color: #007aff;">Dificultad:</label>
+            <div class="radio-group">
+                <input type="radio" id="dif-baja" name="dificultad" value="baja" checked onchange="calcular()">
+                <label for="dif-baja">BAJA (x2.0)</label>
+                <input type="radio" id="dif-alta" name="dificultad" value="alta" onchange="calcular()">
+                <label for="dif-alta">ALTA (x2.5)</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATOS GENERALES -->
+    <div class="card">
+        <div class="card-title">Datos Base</div>
+        <div class="row">
+            <button class="btn-config" onclick="abrirModalDolar()">DÓLAR $</button>
+            <input type="number" id="val-dolar" placeholder="Cotización ARS" oninput="calcular()">
+        </div>
+        <div class="row">
+            <label for="inp-nombre">NOMBRE</label>
+            <input type="text" id="inp-nombre" placeholder="Ej. Galicia" oninput="calcular()">
+        </div>
+    </div>
+
+    <!-- ITEMS -->
+    <div class="card">
+        <div class="card-title">Materiales y MDO</div>
+        
+        <!-- LED -->
+        <div class="row">
+            <button class="btn-config" id="lbl-led" onclick="abrirModalGenerico('led', 'Precio Metro LED (USD)', 'val-precio-led')">LED</button>
+            <input type="number" id="inp-led-metros" placeholder="Metros de LED" oninput="calcular()">
+        </div>
+
+        <!-- MDF -->
+        <div class="row">
+            <button class="btn-config" id="lbl-mdf" onclick="abrirModalGenerico('mdf', 'Precio m² MDF (USD)', 'val-precio-mdf')">MDF</button>
+            <div class="input-inline">
+                <input type="number" id="inp-mdf-w" placeholder="Ancho cm" oninput="calcular()">
+                <input type="number" id="inp-mdf-h" placeholder="Alto cm" oninput="calcular()">
+            </div>
+        </div>
+
+        <!-- POL -->
+        <div class="row">
+            <button class="btn-config" id="lbl-pol" onclick="abrirModalGenerico('pol', 'Precio m² POL (USD)', 'val-precio-pol')">POL</button>
+            <div class="input-inline">
+                <input type="number" id="inp-pol-w" placeholder="Ancho cm" oninput="calcular()">
+                <input type="number" id="inp-pol-h" placeholder="Alto cm" oninput="calcular()">
+            </div>
+        </div>
+
+        <!-- TRA / ES -->
+        <div class="row">
+            <button class="btn-config" onclick="abrirModalTrafo()">TRA/ES</button>
+            <select id="sel-trafo" onchange="calcular()">
+                <option value="ninguno">Ninguno</option>
+                <option value="3A">3A</option>
+                <option value="5A">5A</option>
+                <option value="8A">8A</option>
+                <option value="12A">12A</option>
+                <option value="15A">15A</option>
+            </select>
+        </div>
+
+        <!-- MDO -->
+        <div class="row">
+            <button class="btn-config" id="lbl-mdo" onclick="abrirModalGenerico('mdo', 'Precio Día MDO (USD)', 'val-precio-mdo')">MDO</button>
+            <input type="number" id="inp-mdo-dias" step="0.1" placeholder="Cantidad de días" oninput="calcular()">
+        </div>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div class="card results">
+        <div class="card-title" style="color: #007aff;">Resultados Finales</div>
+        <div style="margin-bottom: 12px; border-bottom: 1px dashed #c7c7cc; padding-bottom: 8px;">
+            <div class="result-line"><span>Costo MDF (USD):</span> <span id="res-mdf-usd">u$s 0.00</span></div>
+            <div class="result-line"><span><strong>COSTO MDF (ARS):</strong></span> <strong id="res-mdf-ars">$ 0.00</strong></div>
+        </div>
+        <div>
+            <div class="result-line"><span>Costo POL (USD):</span> <span id="res-pol-usd">u$s 0.00</span></div>
+            <div class="result-line"><span><strong>COSTO POL (ARS):</strong></span> <strong id="res-pol-ars">$ 0.00</strong></div>
+        </div>
+    </div>
+
+    <!-- BOTON GENERAR TEXTO -->
+    <button class="btn-action" onclick="generarTexto()">GENERAR TEXTO</button>
+
+    <!-- AREA DE TEXTO -->
+    <div class="card" style="margin-top:16px;">
+        <div class="card-title">Texto para el Cliente</div>
+        <textarea id="txt-cliente" readonly></textarea>
+        <button class="btn-action" style="background:#34c759; margin-top:10px; padding:10px;" onclick="copiarTexto()">Copiar Texto</button>
+    </div>
+</div>
+
+<!-- MODAL DOLAR -->
+<div class="modal" id="modal-dolar">
+    <div class="modal-content">
+        <h3>Modificar Dólar</h3>
+        <input type="number" id="mod-val-dolar" style="width:100%; margin-bottom:15px;">
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" onclick="cerrarModal('modal-dolar')">Cancelar</button>
+            <button class="modal-btn save" onclick="guardarDolar()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL GENERICO (LED, MDF, POL, MDO) -->
+<div class="modal" id="modal-generico">
+    <div class="modal-content">
+        <h3 id="modal-gen-titulo">Modificar Valor</h3>
+        <input type="number" id="modal-gen-input" style="width:100%; margin-bottom:15px;" step="0.01">
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" onclick="cerrarModal('modal-generico')">Cancelar</button>
+            <button class="modal-btn save" onclick="guardarGenerico()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TRAFOS -->
+<div class="modal" id="modal-trafo">
+    <div class="modal-content" style="max-width: 340px;">
+        <h3>Precios Transformadores (USD)</h3>
+        <div class="modal-row"><label>3A:</label> <input type="number" id="t-3A" step="0.01"></div>
+        <div class="modal-row"><label>5A:</label> <input type="number" id="t-5A" step="0.01"></div>
+        <div class="modal-row"><label>8A:</label> <input type="number" id="t-8A" step="0.01"></div>
+        <div class="modal-row"><label>12A:</label> <input type="number" id="t-12A" step="0.01"></div>
+        <div class="modal-row"><label>15A:</label> <input type="number" id="t-15A" step="0.01"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" onclick="cerrarModal('modal-trafo')">Cancelar</button>
+            <button class="modal-btn save" onclick="guardarTrafos()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Valores por defecto iniciales
+    let precios = {
+        led: 2.5,
+        mdf: 7,
+        pol: 50,
+        mdo: 30,
+        trafo: { '3A': 6, '5A': 7, '8A': 8, '12A': 10, '15A': 12 }
+    };
+
+    let idGenericoActual = '';
+    let claveGenericaActual = '';
+
+    // Al cargar la app, recuperar datos de localStorage
+    window.onload = function() {
+        if(localStorage.getItem('precios_presupuestos')) {
+            precios = JSON.parse(localStorage.getItem('precios_presupuestos'));
+        }
+        if(localStorage.getItem('valor_dolar')) {
+            document.getElementById('val-dolar').value = localStorage.getItem('valor_dolar');
+        }
+        actualizarEtiquetasBotones();
+        calcular();
+    };
+
+    function actualizarEtiquetasBotones() {
+        document.getElementById('lbl-led').innerText = `LED (u$s${precios.led})`;
+        document.getElementById('lbl-mdf').innerText = `MDF (u$s${precios.mdf})`;
+        document.getElementById('lbl-pol').innerText = `POL (u$s${precios.pol})`;
+        document.getElementById('lbl-mdo').innerText = `MDO (u$s${precios.mdo})`;
+    }
+
+    // Funciones de Modales
+    function abrirModalDolar() {
+        document.getElementById('mod-val-dolar').value = document.getElementById('val-dolar').value;
+        document.getElementById('modal-dolar').style.display = 'flex';
+    }
+    function guardarDolar() {
+        let val = document.getElementById('mod-val-dolar').value;
+        document.getElementById('val-dolar').value = val;
+        localStorage.setItem('valor_dolar', val);
+        cerrarModal('modal-dolar');
+        calcular();
+    }
+
+    function abrirModalGenerico(clave, titulo, idInput) {
+        claveGenericaActual = clave;
+        document.getElementById('modal-gen-titulo').innerText = titulo;
+        document.getElementById('modal-gen-input').value = precios[clave];
+        document.getElementById('modal-generico').style.display = 'flex';
+    }
+    function guardarGenerico() {
+        let val = parseFloat(document.getElementById('modal-gen-input').value) || 0;
+        precios[claveGenericaActual] = val;
+        localStorage.setItem('precios_presupuestos', JSON.stringify(precios));
+        actualizarEtiquetasBotones();
+        cerrarModal('modal-generico');
+        calcular();
+    }
+
+    function abrirModalTrafo() {
+        document.getElementById('t-3A').value = precios.trafo['3A'];
+        document.getElementById('t-5A').value = precios.trafo['5A'];
+        document.getElementById('t-8A').value = precios.trafo['8A'];
+        document.getElementById('t-12A').value = precios.trafo['12A'];
+        document.getElementById('t-15A').value = precios.trafo['15A'];
+        document.getElementById('modal-trafo').style.display = 'flex';
+    }
+    function guardarTrafos() {
+        precios.trafo['3A'] = parseFloat(document.getElementById('t-3A').value) || 0;
+        precios.trafo['5A'] = parseFloat(document.getElementById('t-5A').value) || 0;
+        precios.trafo['8A'] = parseFloat(document.getElementById('t-8A').value) || 0;
+        precios.trafo['12A'] = parseFloat(document.getElementById('t-12A').value) || 0;
+        precios.trafo['15A'] = parseFloat(document.getElementById('t-15A').value) || 0;
+        localStorage.setItem('precios_presupuestos', JSON.stringify(precios));
+        cerrarModal('modal-trafo');
+        calcular();
+    }
+
+    function cerrarModal(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+
+    // Cálculos
+    function calcular() {
+        let dolar = parseFloat(document.getElementById('val-dolar').value) || 0;
+        let dificultad = document.querySelector('input[name="dificultad"]:checked').value;
+        let multiplicador = dificultad === 'alta' ? 2.5 : 2.0;
+
+        // LED
+        let ledMetros = parseFloat(document.getElementById('inp-led-metros').value) || 0;
+        let costLed = ledMetros * precios.led;
+
+        // Trafo
+        let trafoSel = document.getElementById('sel-trafo').value;
+        let costTrafo = (trafoSel !== 'ninguno') ? (precios.trafo[trafoSel] || 0) : 0;
+
+        // MDO
+        let mdoDias = parseFloat(document.getElementById('inp-mdo-dias').value) || 0;
+        let costMdo = mdoDias * precios.mdo;
+
+        // Base sin material específico
+        let costoBaseUSD = costLed + costTrafo + costMdo;
+
+        // MDF
+        let mdfW = parseFloat(document.getElementById('inp-mdf-w').value) || 0;
+        let mdfH = parseFloat(document.getElementById('inp-mdf-h').value) || 0;
+        let mdfM2 = (mdfW * mdfH) / 10000;
+        let costMdfMaterial = mdfM2 * precios.mdf;
+        let totalMdfUSD = (costoBaseUSD + costMdfMaterial) * multiplicador;
+        let totalMdfARS = totalMdfUSD * dolar;
+
+        // POL
+        let polW = parseFloat(document.getElementById('inp-pol-w').value) || 0;
+        let polH = parseFloat(document.getElementById('inp-pol-h').value) || 0;
+        let polM2 = (polW * polH) / 10000;
+        let costPolMaterial = polM2 * precios.pol;
+        let totalPolUSD = (costoBaseUSD + costPolMaterial) * multiplicador;
+        let totalPolARS = totalPolUSD * dolar;
+
+        // Mostrar en pantalla
+        document.getElementById('res-mdf-usd').innerText = `u$s ${totalMdfUSD.toFixed(2)}`;
+        document.getElementById('res-mdf-ars').innerText = `$ ${totalMdfARS.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        
+        document.getElementById('res-pol-usd').innerText = `u$s ${totalPolUSD.toFixed(2)}`;
+        document.getElementById('res-pol-ars').innerText = `$ ${totalPolARS.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+    }
+
+    function generarTexto() {
+        let nombre = document.getElementById('inp-nombre').value || "(nombre trabajo)";
+        
+        // Medidas
+        let mdfW = document.getElementById('inp-mdf-w').value;
+        let mdfH = document.getElementById('inp-mdf-h').value;
+        let polW = document.getElementById('inp-pol-w').value;
+        let polH = document.getElementById('inp-pol-h').value;
+        
+        let medidaStr = "";
+        if(mdfW && mdfH) {
+            medidaStr = `${mdfW}x${mdfH}cm`;
+        } else if(polW && polH) {
+            medidaStr = `${polW}x${polH}cm`;
+        } else {
+            medidaStr = "(medida mdf/pol)";
+        }
+
+        let precioMdfArs = document.getElementById('res-mdf-ars').innerText;
+        let precioPolArs = document.getElementById('res-pol-ars').innerText;
+
+        let plantilla = `Te dejo el presupuesto solicitado para el ${nombre} ${medidaStr}, con la fuente incluida:
+
+` +
+                        `Fondo routeado en MDF de 9mm de espesor pintado y laqueado, color a elección:
+
+` +
+                        `Precio por Transferencia o efectivo: ${precioMdfArs}
+
+` +
+                        `Fondo routeado en policarbonato transparente de 5mm de espesor:
+
+` +
+                        `Precio por Transferencia o efectivo: ${precioPolArs}`;
+
+        document.getElementById('txt-cliente').value = plantilla;
+    }
+
+    function copiarTexto() {
+        let txt = document.getElementById('txt-cliente');
+        txt.select();
+        txt.setSelectionRange(0, 99999); // Para móviles
+        navigator.clipboard.writeText(txt.value);
+        alert("¡Texto copiado al portapapeles!");
+    }
+</script>
+
+</body>
+</html>
